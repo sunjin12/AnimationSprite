@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>아늑한 모닥불 (Cozy Campfire)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-forest">
+  <!-- 배경 별빛 효과 레이어 -->
+  <div class="stars-layer"></div>
+
+  <!-- 메인 레이아웃 컨테이너 -->
+  <div class="container">
+    <header class="app-header">
+      <h1>Cozy Campfire</h1>
+      <p class="subtitle">마음을 차분하게 해주는 타닥타닥 모닥불 소리와 애니메이션</p>
+    </header>
+
+    <!-- 모닥불 재생 영역 -->
+    <main class="fire-stage">
+      <div id="campfire-preview" class="campfire-sprite"></div>
+    </main>
+
+    <!-- 제어 패널 -->
+    <footer class="control-panel">
+      <!-- 재생 및 FPS 슬라이더 -->
+      <div class="control-group">
+        <button id="btn-play" class="btn" title="재생/일시정지">⏸ 일시정지</button>
+        
+        <div class="slider-container">
+          <label for="slider-fps">불길 속도: <span id="label-fps">12</span> FPS</label>
+          <input type="range" id="slider-fps" min="1" max="30" value="12" step="1">
+        </div>
+      </div>
+
+      <!-- 볼륨 및 사운드 제어 -->
+      <div class="control-group">
+        <button id="btn-sound" class="btn" title="사운드 켜기/끄기">🔊 소리 끄기</button>
+        
+        <div class="slider-container">
+          <label for="slider-volume">장작 볼륨: <span id="label-volume">50</span>%</label>
+          <input type="range" id="slider-volume" min="0" max="100" value="50" step="1">
+        </div>
+      </div>
+
+      <!-- 테마 셀렉터 -->
+      <div class="control-group theme-selector">
+        <label for="select-theme">장소 선택:</label>
+        <select id="select-theme">
+          <option value="forest">별이 빛나는 밤 숲속</option>
+          <option value="cabin">아늑한 통나무집 벽난로</option>
+        </select>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

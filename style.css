@@ -1,0 +1,241 @@
+/* 기본 스타일 초기화 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  color: #f3f4f6;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  transition: background 1s ease, color 0.5s ease;
+}
+
+/* 테마 배경 설정 */
+body.theme-forest {
+  background: radial-gradient(circle at center, #0d1527 0%, #05070c 100%);
+}
+
+body.theme-cabin {
+  background: radial-gradient(circle at center, #231206 0%, #0d0602 100%);
+}
+
+/* 숲속 밤하늘 별빛 반짝임 효과 */
+.stars-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 75px 140px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 150px 80px, #ffbb00, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 220px 260px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 310px 180px, #fff, rgba(0,0,0,0));
+  background-size: 400px 400px;
+  opacity: 0;
+  transition: opacity 1s ease;
+  animation: twinkle 5s infinite ease-in-out;
+}
+
+body.theme-forest .stars-layer {
+  opacity: 0.35;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.45; }
+}
+
+/* 메인 그리드 컨테이너 */
+.container {
+  width: 100%;
+  max-width: 650px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  padding: 20px;
+}
+
+/* 타이틀 디자인 */
+.app-header {
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #ffedd5;
+  text-shadow: 0 0 10px rgba(251, 146, 60, 0.4);
+  letter-spacing: -0.05em;
+  margin-bottom: 5px;
+}
+
+.app-header .subtitle {
+  font-size: 0.95rem;
+  color: #9ca3af;
+}
+
+/* 모닥불 무대 */
+.fire-stage {
+  width: 280px;
+  height: 280px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* 모닥불 하단 빛 반사(Glow) 효과 */
+.fire-stage::before {
+  content: '';
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 146, 60, 0.35) 0%, rgba(239, 68, 68, 0.1) 50%, transparent 100%);
+  filter: blur(15px);
+  bottom: 30px;
+  animation: glow-pulse 1.8s infinite alternate ease-in-out;
+}
+
+@keyframes glow-pulse {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.15); opacity: 1; }
+}
+
+/* 스프라이트 렌더러 (정밀 정렬 수식 적용) */
+.campfire-sprite {
+  width: 200px;
+  height: 220px;
+  image-rendering: pixelated;
+  background-image: url('assets/campfire_spritesheet.png');
+  background-repeat: no-repeat;
+  background-size: 1024px 1024px;
+  border-radius: 12px;
+  filter: drop-shadow(0 0 25px rgba(251, 146, 60, 0.6));
+  z-index: 2;
+  transition: filter 0.5s ease;
+}
+
+.campfire-sprite.paused {
+  filter: drop-shadow(0 0 5px rgba(251, 146, 60, 0.1));
+}
+
+/* 빈티지 나무 느낌의 조절 패널 */
+.control-panel {
+  width: 100%;
+  background: rgba(24, 24, 27, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(63, 63, 70, 0.4);
+  border-radius: 16px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.control-group.theme-selector {
+  justify-content: space-between;
+  border-top: 1px solid rgba(63, 63, 70, 0.3);
+  padding-top: 15px;
+}
+
+/* 버튼 스타일링 */
+.btn {
+  background: #2d1c0b;
+  color: #ffedd5;
+  border: 1px solid #4e3215;
+  border-bottom: 3px solid #1c1106;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  min-width: 110px;
+  text-align: center;
+  transition: all 0.1s ease;
+}
+
+.btn:hover {
+  background: #3c260f;
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
+}
+
+/* 슬라이더 컨트롤러 */
+.slider-container {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slider-container label {
+  font-size: 0.8rem;
+  color: #a1a1aa;
+}
+
+.slider-container label span {
+  color: #f59e0b;
+  font-weight: bold;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #27272a;
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #f59e0b;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 5px rgba(245, 158, 11, 0.5);
+  transition: background 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: #fb923c;
+}
+
+/* 테마 선택박스 */
+select {
+  background: #18181b;
+  color: #ffedd5;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  padding: 8px 12px;
+  outline: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+}

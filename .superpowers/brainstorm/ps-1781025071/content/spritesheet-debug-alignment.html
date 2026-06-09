@@ -1,0 +1,65 @@
+<h2>모닥불 정렬 정밀 진단 (Red Grid Line Debug)</h2>
+<p class="subtitle">빨간색 수평선을 기준으로 각 프레임의 장작 위치가 일치하는지 확인합니다.</p>
+
+<div class="mockup">
+  <div class="mockup-header">전체 10개 프레임 정렬 분석 (200x220px)</div>
+  <div class="mockup-body" style="background:#070b12; padding:20px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+    
+    <div id="debug-frames-container" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;"></div>
+
+  </div>
+</div>
+
+<script>
+  (function() {
+    const container = document.getElementById('debug-frames-container');
+    const cols = 5;
+
+    for (let i = 0; i < 10; i++) {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+
+      const frameBox = document.createElement('div');
+      frameBox.style.width = '200px';
+      frameBox.style.height = '220px';
+      frameBox.style.border = '1px solid #3f3f46';
+      frameBox.style.borderRadius = '6px';
+      frameBox.style.backgroundRepeat = 'no-repeat';
+      frameBox.style.backgroundImage = "url('/files/campfire_spritesheet.png')";
+      frameBox.style.backgroundSize = '1024px 1024px';
+      frameBox.style.imageRendering = 'pixelated';
+      frameBox.style.position = 'relative';
+
+      // Red alignment line overlay at Y = 200px (near the bottom)
+      const line = document.createElement('div');
+      line.style.position = 'absolute';
+      line.style.left = '0';
+      line.style.right = '0';
+      line.style.top = '190px'; // 190px from top
+      line.style.height = '1px';
+      line.style.background = '#ef4444';
+      line.style.zIndex = '10';
+      frameBox.appendChild(line);
+
+      // Label overlay
+      const label = document.createElement('div');
+      label.innerText = 'Frame ' + (i + 1);
+      label.style.background = 'rgba(0,0,0,0.7)';
+      label.style.color = '#fff';
+      label.style.fontSize = '12px';
+      label.style.padding = '2px 6px';
+      label.style.borderRadius = '4px';
+      label.style.position = 'absolute';
+      label.style.top = '5px';
+      label.style.left = '5px';
+      frameBox.appendChild(label);
+
+      // Set positions using v7 offsets
+      const posX = -(col * 204.8 + 2.4);
+      const posY = -(row === 0 ? 286 : 496);
+
+      frameBox.style.backgroundPosition = posX + 'px ' + posY + 'px';
+      container.appendChild(frameBox);
+    }
+  })();
+</script>
